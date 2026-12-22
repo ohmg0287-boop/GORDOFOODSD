@@ -526,7 +526,7 @@ export default function DondeManoloApp() {
   // --- FUNCIONES DE COMBOS ---
   const handleCreateCombo = async () => {
       if (comboTableMissing) return alert("Primero ejecuta el script SQL de la tabla combo_items en Supabase.");
-      const n = prompt("Nombre del Combo (Ej: Combo Familiar DK):");
+      const n = prompt("Nombre del Combo (Ej: Combo Familiar ):");
       if (!n || !n.trim()) return;
       const p = prompt("Precio del Combo ($):");
       if (!p || isNaN(p)) return;
@@ -666,7 +666,7 @@ export default function DondeManoloApp() {
   
   if (!user) return (
     <div className="min-h-screen bg-gray-900 flex flex-col items-center justify-center text-white px-4">
-      <h1 className="text-4xl font-bold mb-8 text-yellow-500">DK FOOD HOUSE</h1>
+      <h1 className="text-4xl font-bold mb-8 text-yellow-500">GORDO FOOD</h1>
       <div className="grid grid-cols-2 gap-6 w-full max-w-md">
         {['DUEÑO', 'GERENCIA', 'CAJA', 'MESERO'].map((role, idx) => (
           <button key={role} onClick={() => { const p = prompt(`PIN ${role}:`); if(p) login(p); }} className={`p-6 rounded-xl text-lg font-bold shadow-lg transform hover:scale-105 transition ${idx===0?'bg-yellow-600':idx===1?'bg-blue-600':idx===2?'bg-green-600':'bg-purple-600'}`}> {role}</button>
@@ -1376,8 +1376,8 @@ export default function DondeManoloApp() {
 
       {lastOrderTicket && !closingData && (
         <div id="ticket-impresion">
-          <div className="ticket-centrado ticket-grande">DK FOOD HOUSE</div>
-          <div className="ticket-centrado">DK</div>
+          <div className="ticket-centrado ticket-grande">GORDO FOOD</div>
+          <div className="ticket-centrado">M&F</div>
           <div className="ticket-linea"></div>
           <div style={{ display: 'flex', justifyContent: 'space-between' }}><span>{new Date().toLocaleDateString()}</span><span>{new Date().toLocaleTimeString()}</span></div>
           <div className="ticket-negrita" style={{ marginTop: '5px' }}>{lastOrderTicket.service_type}: {lastOrderTicket.info}</div>
@@ -1409,7 +1409,7 @@ export default function DondeManoloApp() {
             <div className="border-b-2 border-black pb-4 mb-6 flex justify-between mt-8">
                 <div>
                     <h1 className="text-3xl font-bold">REPORTE DETALLADO</h1>
-                    <p className="text-gray-600">DK FOOD HOUSE - Control de Caja</p>
+                    <p className="text-gray-600">GORDO FOOD - Control de Caja</p>
                     <p className="text-sm font-bold mt-2 bg-yellow-100 inline-block px-2 border border-yellow-300">
                         Tasa de Cambio: {closingData.tasa_calculo} Bs/$
                     </p>
@@ -1537,7 +1537,7 @@ export default function DondeManoloApp() {
             </div>
             
             <div className="border-b-2 border-black pb-4 mb-6 flex justify-between mt-8">
-                <div><h1 className="text-3xl font-bold">REPORTE DIARIO GLOBAL</h1><p className="text-gray-600">DK FOOD HOUSE</p></div>
+                <div><h1 className="text-3xl font-bold">REPORTE DIARIO GLOBAL</h1><p className="text-gray-600">GORDO FOOD</p></div>
                 <div className="text-right text-sm"><p><strong>Desde:</strong> {closingData.startDate}</p><p><strong>Hasta:</strong> {closingData.endDate}</p><p><strong>Turnos Auditados:</strong> {closingData.sessionsCount}</p></div>
             </div>
 
